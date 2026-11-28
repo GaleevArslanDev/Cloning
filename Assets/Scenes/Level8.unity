@@ -13035,6 +13035,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 719348387}
     m_Modifications:
+    - target: {fileID: 432737919072759057, guid: 69067c6a8646f0443a2e035b07ffb132, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 432737919072759057, guid: 69067c6a8646f0443a2e035b07ffb132, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.15
+      objectReference: {fileID: 0}
     - target: {fileID: 6840132828728409620, guid: 69067c6a8646f0443a2e035b07ffb132, type: 3}
       propertyPath: m_Name
       value: Door (1)
@@ -140471,6 +140479,7 @@ MonoBehaviour:
   nextSceneName: Level9
   finishAnimationDuration: 2
   waitForFinishAnimationSignal: 0
+  finishAnimationSignalTimeout: 10
   transitionDuration: 2
   onLevelStarted:
     m_PersistentCalls:
@@ -143954,15 +143963,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2067630601}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7406895, z: -0, w: 0.6718476}
-  m_LocalPosition: {x: -48.72, y: 2.18, z: 14.48}
+  m_LocalRotation: {x: -0, y: 0.64667195, z: -0, w: -0.7627683}
+  m_LocalPosition: {x: -46.547, y: 2.18, z: 19.097}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1747994253}
   - {fileID: 1539352791}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 95.58, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 279.418, z: 0}
 --- !u!114 &2067630612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144023,6 +144032,12 @@ MonoBehaviour:
   flaskClosing: {fileID: 8300000, guid: 391af76a38bcd9d4e94b43b0667ea6b5, type: 3}
   flaskOpening: {fileID: 8300000, guid: 088038c0d834a3948ba385ec8d4a8fb5, type: 3}
   rebuilding: {fileID: 8300000, guid: c73252ace6f6a644382ba3da23da99c9, type: 3}
+  mainMenuSceneName: MainMenu
+  mainMenuMusic:
+    clip: {fileID: 0}
+    volume: 0.5
+    transitionDuration: 2
+  levelMusic: []
 --- !u!1 &2067862868
 GameObject:
   m_ObjectHideFlags: 0
