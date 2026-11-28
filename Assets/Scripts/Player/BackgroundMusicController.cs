@@ -14,9 +14,14 @@ public class BackgroundMusicController : MonoBehaviour
     private float fadeDuration;
     private float outgoingStartVolume;
     private float incomingTargetVolume;
+    private float pauseTime;
     private bool menuMode;
     private bool started;
     private bool fading;
+    private bool fadingToSilence;
+    private bool waitingForNextTrack;
+    private int pendingPlaylistIndex = -1;
+    private BackgroundMusicTrack currentTrack;
 
     private void Awake()
     {
@@ -45,6 +50,12 @@ public class BackgroundMusicController : MonoBehaviour
             return;
         }
 
+        if (waitingForNextTrack)
+        {
+            UpdateTrackPause();
+            return;
+        }
+
         if (menuMode)
             return;
 
@@ -57,13 +68,15 @@ public class BackgroundMusicController : MonoBehaviour
             return;
         }
 
-        BackgroundMusicTrack nextTrack = settings.LevelMusic[nextIndex];
         float remaining = source.clip != null
             ? Mathf.Max(0f, source.clip.length - source.time)
             : 0f;
+        float fadeOutDuration = currentTrack != null
+            ? currentTrack.TransitionDuration
+            : 0f;
 
-        if (!source.isPlaying || remaining <= nextTrack.TransitionDuration)
-            PlayLevelTrack(nextIndex);
+        if (!source.isPlaying || remaining <= fadeOutDuration)
+            BeginTrackPause(nextIndex, fadeOutDuration);
     }
 
     public void Configure(GameAudioClips newSettings)
@@ -150,6 +163,7 @@ public class BackgroundMusicController : MonoBehaviour
 
         fadeDuration = track.TransitionDuration;
         incomingTargetVolume = track.Volume;
+        currentTrack = track;
         fadeTime = 0f;
         outgoingSourceIndex = outgoing != null && outgoing.isPlaying
             ? currentSourceIndex
@@ -169,10 +183,43 @@ public class BackgroundMusicController : MonoBehaviour
         fading = true;
     }
 
+    private void BeginTrackPause(int nextIndex, float duration)
+    {
+        pendingPlaylistIndex = nextIndex;
+        fadeDuration = Mathf.Clamp(duration, 0f, 30f);
+        fadeTime = 0f;
+        outgoingSourceIndex = currentSourceIndex;
+        outgoingStartVolume = sources[currentSourceIndex].volume;
+        fadingToSilence = true;
+
+        if (fadeDuration <= 0f)
+        {
+            FinishFadeToSilence();
+            return;
+        }
+
+        fading = true;
+    }
+
     private void UpdateFade()
     {
         fadeTime += Time.unscaledDeltaTime;
         float progress = Mathf.Clamp01(fadeTime / Mathf.Max(0.01f, fadeDuration));
+
+        if (fadingToSilence)
+        {
+            sources[currentSourceIndex].volume = Mathf.Lerp(
+                outgoingStartVolume,
+                0f,
+                progress
+            );
+
+            if (progress >= 1f)
+                FinishFadeToSilence();
+
+            return;
+        }
+
         sources[currentSourceIndex].volume = Mathf.Lerp(
             0f,
             incomingTargetVolume,
@@ -192,6 +239,33 @@ public class BackgroundMusicController : MonoBehaviour
             FinishFade();
     }
 
+    private void FinishFadeToSilence()
+    {
+        AudioSource source = sources[currentSourceIndex];
+        source.Stop();
+        source.clip = null;
+        source.volume = 0f;
+        fading = false;
+        fadingToSilence = false;
+        outgoingSourceIndex = -1;
+        waitingForNextTrack = true;
+        pauseTime = 0f;
+    }
+
+    private void UpdateTrackPause()
+    {
+        pauseTime += Time.unscaledDeltaTime;
+
+        if (pauseTime < settings.LevelMusicPause)
+            return;
+
+        int nextIndex = pendingPlaylistIndex;
+        waitingForNextTrack = false;
+        pendingPlaylistIndex = -1;
+        pauseTime = 0f;
+        PlayLevelTrack(nextIndex);
+    }
+
     private void FinishFade()
     {
         sources[currentSourceIndex].volume = incomingTargetVolume;
@@ -209,8 +283,20 @@ public class BackgroundMusicController : MonoBehaviour
 
     private void PrepareInterruptedFade()
     {
+        waitingForNextTrack = false;
+        pendingPlaylistIndex = -1;
+        pauseTime = 0f;
+
         if (!fading)
             return;
+
+        if (fadingToSilence)
+        {
+            fading = false;
+            fadingToSilence = false;
+            outgoingSourceIndex = -1;
+            return;
+        }
 
         int louderSource = sources[0].volume >= sources[1].volume ? 0 : 1;
         int quieterSource = 1 - louderSource;
@@ -257,8 +343,13 @@ public class BackgroundMusicController : MonoBehaviour
 
         started = false;
         fading = false;
+        fadingToSilence = false;
+        waitingForNextTrack = false;
         outgoingSourceIndex = -1;
         playlistIndex = -1;
+        pendingPlaylistIndex = -1;
+        currentTrack = null;
+        pauseTime = 0f;
     }
 
     private AudioSource CreateSource()
