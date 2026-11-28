@@ -25892,6 +25892,7 @@ MonoBehaviour:
   nextSceneName: Level3
   finishAnimationDuration: 2
   waitForFinishAnimationSignal: 0
+  finishAnimationSignalTimeout: 10
   transitionDuration: 2
   onLevelStarted:
     m_PersistentCalls:
@@ -122399,7 +122400,26 @@ MonoBehaviour:
   doorOpening: {fileID: 8300000, guid: d7620bfe0b4d2ea40976d1ba171bd2e7, type: 3}
   flaskClosing: {fileID: 8300000, guid: 391af76a38bcd9d4e94b43b0667ea6b5, type: 3}
   flaskOpening: {fileID: 8300000, guid: 088038c0d834a3948ba385ec8d4a8fb5, type: 3}
-  rebuilding: {fileID: 8300000, guid: d75f2064b1c59ac4fa37f6c6d5994d0b, type: 3}
+  rebuilding: {fileID: 8300000, guid: c73252ace6f6a644382ba3da23da99c9, type: 3}
+  mainMenuSceneName: MainMenu
+  mainMenuMusic:
+    clip: {fileID: 8300000, guid: 49a0445a7c52f18418128a1631dc3b37, type: 3}
+    volume: 0.5
+    transitionDuration: 2
+  levelMusicPause: 30
+  levelMusic:
+  - clip: {fileID: 8300000, guid: a2da05dbe650dfd4e83f52e8d03e3023, type: 3}
+    volume: 0.5
+    transitionDuration: 3
+  - clip: {fileID: 8300000, guid: f5125bd81f131d6499bfca1e85b52444, type: 3}
+    volume: 0.5
+    transitionDuration: 3
+  - clip: {fileID: 8300000, guid: d0089fdfffd40fa469ecf01ed40686d5, type: 3}
+    volume: 0.5
+    transitionDuration: 3
+  - clip: {fileID: 8300000, guid: 9c66c26c877f9af4cb60d2dae58a212c, type: 3}
+    volume: 0.5
+    transitionDuration: 3
 --- !u!1 &1786060519
 GameObject:
   m_ObjectHideFlags: 0
