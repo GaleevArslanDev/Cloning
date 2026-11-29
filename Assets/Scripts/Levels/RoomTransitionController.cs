@@ -21,6 +21,7 @@ public class RoomTransitionController : MonoBehaviour
     [SerializeField] private bool buildWhenSceneStarts;
     private AudioSource rebuildAudioSource;
     private AudioClip rebuildSound;
+    private float rebuildVolume = 1f;
 
     private readonly List<TransitionObject> objects = new List<TransitionObject>();
     private readonly List<TransitionMaterial> transitionMaterials = new List<TransitionMaterial>();
@@ -97,9 +98,13 @@ public class RoomTransitionController : MonoBehaviour
             10000f
         );
 
-        rebuildSound = GameAudioClips.Instance != null
-            ? GameAudioClips.Instance.Rebuilding
-            : null;
+        GameAudioClips audioClips = GameAudioClips.Instance;
+
+        if (audioClips != null)
+        {
+            rebuildSound = audioClips.Rebuilding;
+            rebuildVolume = audioClips.RebuildingVolume;
+        }
 
         if (rebuildSound != null)
             rebuildAudioSource = PlayerAudioController.CreatePlayerSource();
@@ -162,6 +167,7 @@ public class RoomTransitionController : MonoBehaviour
 
         rebuildAudioSource.clip = rebuildSound;
         rebuildAudioSource.loop = true;
+        rebuildAudioSource.volume = rebuildVolume;
         rebuildAudioSource.Play();
     }
 

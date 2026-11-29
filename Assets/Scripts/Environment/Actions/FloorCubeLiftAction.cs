@@ -18,6 +18,7 @@ public class FloorCubeLiftAction : MonoBehaviour, IJsonSaveable
     [SerializeField, Min(1)] private int requiredSignals = 2;
     private AudioSource movementAudioSource;
     private AudioClip movementSound;
+    private float movementVolume = 1f;
 
     private int activeRequests;
     private float currentHeight;
@@ -34,9 +35,13 @@ public class FloorCubeLiftAction : MonoBehaviour, IJsonSaveable
 
     private void Start()
     {
-        movementSound = GameAudioClips.Instance != null
-            ? GameAudioClips.Instance.FloorMovement
-            : null;
+        GameAudioClips audioClips = GameAudioClips.Instance;
+
+        if (audioClips != null)
+        {
+            movementSound = audioClips.FloorMovement;
+            movementVolume = audioClips.FloorMovementVolume;
+        }
 
         if (movementSound != null)
             movementAudioSource = PlayerAudioController.CreatePlayerSource();
@@ -85,6 +90,7 @@ public class FloorCubeLiftAction : MonoBehaviour, IJsonSaveable
         {
             movementAudioSource.clip = movementSound;
             movementAudioSource.loop = true;
+            movementAudioSource.volume = movementVolume;
             movementAudioSource.Play();
         }
         else if (!isMoving && movementAudioSource.isPlaying)

@@ -15,6 +15,8 @@ public abstract class PressurePlate : MonoBehaviour
     private AudioSource audioSource;
     private AudioClip pressedSound;
     private AudioClip releasedSound;
+    private float pressedVolume = 1f;
+    private float releasedVolume = 1f;
     [SerializeField] private UnityEvent onPressed;
     [SerializeField] private UnityEvent onReleased;
 
@@ -35,6 +37,8 @@ public abstract class PressurePlate : MonoBehaviour
         {
             pressedSound = audioClips.PlatePressed;
             releasedSound = audioClips.PlateReleased;
+            pressedVolume = audioClips.PlatePressedVolume;
+            releasedVolume = audioClips.PlateReleasedVolume;
         }
 
         BoxCollider trigger = GetComponent<BoxCollider>();
@@ -163,7 +167,10 @@ public abstract class PressurePlate : MonoBehaviour
             return;
 
         IsPressed = shouldBePressed;
-        PlaySound(IsPressed ? pressedSound : releasedSound);
+        PlaySound(
+            IsPressed ? pressedSound : releasedSound,
+            IsPressed ? pressedVolume : releasedVolume
+        );
 
         if (IsPressed)
             onPressed?.Invoke();
@@ -171,10 +178,10 @@ public abstract class PressurePlate : MonoBehaviour
             onReleased?.Invoke();
     }
 
-    private void PlaySound(AudioClip clip)
+    private void PlaySound(AudioClip clip, float volume)
     {
         if (audioSource != null && clip != null)
-            audioSource.PlayOneShot(clip);
+            audioSource.PlayOneShot(clip, volume);
     }
 
     private void UpdateVisual()
@@ -208,7 +215,7 @@ public abstract class PressurePlate : MonoBehaviour
         if (IsPressed)
         {
             IsPressed = false;
-            PlaySound(releasedSound);
+            PlaySound(releasedSound, releasedVolume);
             onReleased?.Invoke();
         }
     }

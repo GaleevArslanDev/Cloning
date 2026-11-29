@@ -11,6 +11,7 @@ public sealed class HoldDoorAction : MonoBehaviour, IJsonSaveable
     [SerializeField, Min(1)] private int requiredSignals = 1;
     private AudioSource audioSource;
     private AudioClip openingSound;
+    private float openingVolume = 1f;
     private int activeSignals;
 
     public int ActiveSignals => activeSignals;
@@ -29,9 +30,13 @@ public sealed class HoldDoorAction : MonoBehaviour, IJsonSaveable
     private void Awake()
     {
         audioSource = PlayerAudioController.GetOneShotSource();
-        openingSound = GameAudioClips.Instance != null
-            ? GameAudioClips.Instance.DoorOpening
-            : null;
+        GameAudioClips audioClips = GameAudioClips.Instance;
+
+        if (audioClips != null)
+        {
+            openingSound = audioClips.DoorOpening;
+            openingVolume = audioClips.DoorOpeningVolume;
+        }
 
         if (doorAnimator == null)
             doorAnimator = GetComponent<Animator>();
@@ -63,7 +68,7 @@ public sealed class HoldDoorAction : MonoBehaviour, IJsonSaveable
             activeSignals++;
 
         if (!wasPressed && IsPressed && audioSource != null && openingSound != null)
-            audioSource.PlayOneShot(openingSound);
+            audioSource.PlayOneShot(openingSound, openingVolume);
     }
 
     [ContextMenu("Close")]

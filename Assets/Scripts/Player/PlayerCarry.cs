@@ -21,6 +21,8 @@ public class PlayerCarry : MonoBehaviour
     private AudioSource carryAudioSource;
     private AudioClip pickupSound;
     private AudioClip dropSound;
+    private float pickupVolume = 1f;
+    private float dropVolume = 1f;
 
     private CarryableItem heldItem;
     private Transform holdTransform;
@@ -59,6 +61,8 @@ public class PlayerCarry : MonoBehaviour
         {
             pickupSound = audioClips.Pickup;
             dropSound = audioClips.Drop;
+            pickupVolume = audioClips.PickupVolume;
+            dropVolume = audioClips.DropVolume;
         }
 
         if (playerCamera == null)
@@ -162,7 +166,7 @@ public class PlayerCarry : MonoBehaviour
         canDrop = !useMouseInput;
         state = CarryState.Lifting;
 
-        PlaySound(pickupSound);
+        PlaySound(pickupSound, pickupVolume);
         ItemPickedUp?.Invoke(item);
         return true;
     }
@@ -297,13 +301,13 @@ public class PlayerCarry : MonoBehaviour
         heldItem = null;
         state = CarryState.None;
         item.Release(gameObject, dropPosition, dropRotation);
-        PlaySound(dropSound);
+        PlaySound(dropSound, dropVolume);
     }
 
-    private void PlaySound(AudioClip clip)
+    private void PlaySound(AudioClip clip, float volume)
     {
         if (carryAudioSource != null && clip != null)
-            carryAudioSource.PlayOneShot(clip);
+            carryAudioSource.PlayOneShot(clip, volume);
     }
 
     private Vector3 GetHoldPosition()

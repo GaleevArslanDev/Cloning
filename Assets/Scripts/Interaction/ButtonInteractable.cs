@@ -7,6 +7,8 @@ public class ButtonInteractable : MonoBehaviour, IInteractable
     private AudioSource audioSource;
     private AudioClip pressedSound;
     private AudioClip releasedSound;
+    private float pressedVolume = 1f;
+    private float releasedVolume = 1f;
     [SerializeField] private UnityEvent onPressed;
     [SerializeField] private UnityEvent onReleased;
     [SerializeField, HideInInspector] private GameObject[] objectsToHide;
@@ -27,6 +29,8 @@ public class ButtonInteractable : MonoBehaviour, IInteractable
         {
             pressedSound = audioClips.ButtonPressed;
             releasedSound = audioClips.ButtonReleased;
+            pressedVolume = audioClips.ButtonPressedVolume;
+            releasedVolume = audioClips.ButtonReleasedVolume;
         }
     }
 
@@ -39,7 +43,7 @@ public class ButtonInteractable : MonoBehaviour, IInteractable
             return;
 
         legacyActionActive = !HasConfiguredEvents();
-        PlaySound(pressedSound);
+        PlaySound(pressedSound, pressedVolume);
         onPressed?.Invoke();
 
         if (legacyActionActive)
@@ -66,14 +70,14 @@ public class ButtonInteractable : MonoBehaviour, IInteractable
 
     private void ReleaseButton()
     {
-        PlaySound(releasedSound);
+        PlaySound(releasedSound, releasedVolume);
         onReleased?.Invoke();
     }
 
-    private void PlaySound(AudioClip clip)
+    private void PlaySound(AudioClip clip, float volume)
     {
         if (audioSource != null && clip != null)
-            audioSource.PlayOneShot(clip);
+            audioSource.PlayOneShot(clip, volume);
     }
 
     private bool HasConfiguredEvents()

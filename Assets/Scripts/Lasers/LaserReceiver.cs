@@ -6,6 +6,7 @@ public class LaserReceiver : MonoBehaviour
 {
     private AudioSource audioSource;
     private AudioClip receivedSound;
+    private float receivedVolume = 1f;
     [SerializeField] private UnityEvent onActivated;
     [SerializeField] private UnityEvent onDeactivated;
 
@@ -16,9 +17,13 @@ public class LaserReceiver : MonoBehaviour
     private void Awake()
     {
         audioSource = PlayerAudioController.GetOneShotSource();
-        receivedSound = GameAudioClips.Instance != null
-            ? GameAudioClips.Instance.LaserReceived
-            : null;
+        GameAudioClips audioClips = GameAudioClips.Instance;
+
+        if (audioClips != null)
+        {
+            receivedSound = audioClips.LaserReceived;
+            receivedVolume = audioClips.LaserReceivedVolume;
+        }
     }
 
     private void Update()
@@ -40,7 +45,7 @@ public class LaserReceiver : MonoBehaviour
         if (emitters.Count == 1)
         {
             if (audioSource != null && receivedSound != null)
-                audioSource.PlayOneShot(receivedSound);
+                audioSource.PlayOneShot(receivedSound, receivedVolume);
 
             onActivated?.Invoke();
         }

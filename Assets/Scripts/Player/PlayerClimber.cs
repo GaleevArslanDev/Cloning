@@ -10,6 +10,7 @@ public class PlayerClimber : MonoBehaviour
     [SerializeField, Min(0f)] private float mountJumpHeight = 0.2f;
     private AudioSource climbAudioSource;
     private AudioClip climbSound;
+    private float climbVolume = 1f;
 
     private CharacterController controller;
     private ClonePlayback mountedClone;
@@ -30,9 +31,13 @@ public class PlayerClimber : MonoBehaviour
     private void Awake()
     {
         climbAudioSource = PlayerAudioController.GetOneShotSource();
-        climbSound = GameAudioClips.Instance != null
-            ? GameAudioClips.Instance.Climbing
-            : null;
+        GameAudioClips audioClips = GameAudioClips.Instance;
+
+        if (audioClips != null)
+        {
+            climbSound = audioClips.Climbing;
+            climbVolume = audioClips.ClimbingVolume;
+        }
 
         if (playerMovement == null)
             playerMovement = GetComponent<PlayerMovement>();
@@ -138,7 +143,7 @@ public class PlayerClimber : MonoBehaviour
     private void PlayClimbSound()
     {
         if (climbAudioSource != null && climbSound != null)
-            climbAudioSource.PlayOneShot(climbSound);
+            climbAudioSource.PlayOneShot(climbSound, climbVolume);
     }
 
     private IEnumerator ClimbToLedge(Vector3 targetPosition)

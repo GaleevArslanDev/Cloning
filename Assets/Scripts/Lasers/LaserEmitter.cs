@@ -13,6 +13,7 @@ public class LaserEmitter : MonoBehaviour
     [SerializeField] private ParticleSystem impactEffectPrefab;
     private AudioSource laserAudioSource;
     private AudioClip laserSound;
+    private float laserVolume = 1f;
 
     private readonly List<List<Vector3>> pathPool = new List<List<Vector3>>();
     private readonly List<LineRenderer> linePool = new List<LineRenderer>();
@@ -25,9 +26,13 @@ public class LaserEmitter : MonoBehaviour
 
     private void Awake()
     {
-        laserSound = GameAudioClips.Instance != null
-            ? GameAudioClips.Instance.LaserLoop
-            : null;
+        GameAudioClips audioClips = GameAudioClips.Instance;
+
+        if (audioClips != null)
+        {
+            laserSound = audioClips.LaserLoop;
+            laserVolume = audioClips.LaserLoopVolume;
+        }
         lineTemplate = GetComponent<LineRenderer>();
         lineTemplate.useWorldSpace = true;
         linePool.Add(lineTemplate);
@@ -43,6 +48,7 @@ public class LaserEmitter : MonoBehaviour
 
         laserAudioSource.clip = laserSound;
         laserAudioSource.loop = true;
+        laserAudioSource.volume = laserVolume;
         laserAudioSource.Play();
     }
 

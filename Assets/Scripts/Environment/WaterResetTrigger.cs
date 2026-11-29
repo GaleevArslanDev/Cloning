@@ -10,6 +10,8 @@ public class WaterResetTrigger : MonoBehaviour
     private AudioSource respawnAudioSource;
     private AudioClip waterSound;
     private AudioClip respawnSound;
+    private float waterVolume = 1f;
+    private float respawnVolume = 1f;
 
     private bool resetting;
 
@@ -23,6 +25,8 @@ public class WaterResetTrigger : MonoBehaviour
         {
             waterSound = audioClips.Water;
             respawnSound = audioClips.Respawn;
+            waterVolume = audioClips.WaterVolume;
+            respawnVolume = audioClips.RespawnVolume;
         }
 
         GetComponent<Collider>().isTrigger = true;
@@ -44,7 +48,7 @@ public class WaterResetTrigger : MonoBehaviour
     private IEnumerator ResetPlayer(CloneRecorder recorder)
     {
         resetting = true;
-        PlaySound(waterAudioSource, waterSound);
+        PlaySound(waterAudioSource, waterSound, waterVolume);
         recorder.FinishRecording();
 
         float delay = Mathf.Max(0f, respawnSoundDelay);
@@ -54,7 +58,7 @@ public class WaterResetTrigger : MonoBehaviour
         else
             yield return null;
 
-        PlaySound(respawnAudioSource, respawnSound);
+        PlaySound(respawnAudioSource, respawnSound, respawnVolume);
         resetting = false;
     }
 
@@ -63,9 +67,9 @@ public class WaterResetTrigger : MonoBehaviour
         resetting = false;
     }
 
-    private void PlaySound(AudioSource source, AudioClip clip)
+    private void PlaySound(AudioSource source, AudioClip clip, float volume)
     {
         if (source != null && clip != null)
-            source.PlayOneShot(clip);
+            source.PlayOneShot(clip, volume);
     }
 }

@@ -14,6 +14,8 @@ public class LevelManager : MonoBehaviour
     private AudioSource transitionAudioSource;
     private AudioClip flaskClosingSound;
     private AudioClip flaskOpeningSound;
+    private float flaskClosingVolume = 1f;
+    private float flaskOpeningVolume = 1f;
     [FormerlySerializedAs("onAllLevelsCompleted")]
     [SerializeField] private UnityEvent onLevelCompleted;
 
@@ -50,6 +52,8 @@ public class LevelManager : MonoBehaviour
         {
             flaskClosingSound = audioClips.FlaskClosing;
             flaskOpeningSound = audioClips.FlaskOpening;
+            flaskClosingVolume = audioClips.FlaskClosingVolume;
+            flaskOpeningVolume = audioClips.FlaskOpeningVolume;
         }
     }
 
@@ -98,7 +102,7 @@ public class LevelManager : MonoBehaviour
             playerControl.SetControlEnabled(true);
 
         if (cameFromTransition)
-            PlayTransitionSound(flaskOpeningSound);
+        PlayTransitionSound(flaskOpeningSound, flaskOpeningVolume);
 
         IsReady = true;
     }
@@ -192,7 +196,7 @@ public class LevelManager : MonoBehaviour
         if (playerControl != null)
             playerControl.SetTransitionControl();
 
-        PlayTransitionSound(flaskClosingSound);
+        PlayTransitionSound(flaskClosingSound, flaskClosingVolume);
 
         if (player != null && centerPoint != null)
         {
@@ -298,10 +302,10 @@ public class LevelManager : MonoBehaviour
         yield return operation;
     }
 
-    private void PlayTransitionSound(AudioClip clip)
+    private void PlayTransitionSound(AudioClip clip, float volume)
     {
         if (transitionAudioSource != null && clip != null)
-            transitionAudioSource.PlayOneShot(clip);
+            transitionAudioSource.PlayOneShot(clip, volume);
     }
 
     private void FinishWithoutScene(string reason)

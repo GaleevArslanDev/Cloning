@@ -13,6 +13,8 @@ public class PlayerMovement : MonoBehaviour
     private AudioSource fallAudioSource;
     private AudioClip[] footstepSounds;
     private AudioClip fallSound;
+    private float footstepVolume = 1f;
+    private float fallVolume = 1f;
     [SerializeField, Min(0.05f)] private float walkStepInterval = 0.5f;
     [SerializeField, Min(0.05f)] private float runStepInterval = 0.35f;
     [SerializeField, Min(0f)] private float fallSoundDelay;
@@ -46,6 +48,8 @@ public class PlayerMovement : MonoBehaviour
         {
             footstepSounds = audioClips.Footsteps;
             fallSound = audioClips.Falling;
+            footstepVolume = audioClips.FootstepsVolume;
+            fallVolume = audioClips.FallingVolume;
         }
 
         controller = GetComponent<CharacterController>();
@@ -160,7 +164,7 @@ public class PlayerMovement : MonoBehaviour
 
             if (!fallSoundPlayed && fallTimer >= fallSoundDelay)
             {
-                PlaySound(fallAudioSource, fallSound);
+                PlaySound(fallAudioSource, fallSound, fallVolume);
                 fallSoundPlayed = true;
             }
         }
@@ -185,14 +189,15 @@ public class PlayerMovement : MonoBehaviour
 
         PlaySound(
             footstepAudioSource,
-            footstepSounds[Random.Range(0, footstepSounds.Length)]
+            footstepSounds[Random.Range(0, footstepSounds.Length)],
+            footstepVolume
         );
     }
 
-    private void PlaySound(AudioSource source, AudioClip clip)
+    private void PlaySound(AudioSource source, AudioClip clip, float volume)
     {
         if (source != null && clip != null)
-            source.PlayOneShot(clip);
+            source.PlayOneShot(clip, volume);
     }
 
     private void ApplyPlatformMovement()
