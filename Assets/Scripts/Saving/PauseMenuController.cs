@@ -17,7 +17,12 @@ public class PauseMenuController : MonoBehaviour
     private bool previousAudioPause;
     private CursorLockMode previousCursorLock;
     private bool previousCursorVisible;
-    public static bool IsGamePaused { get; private set; }
+    public static bool IsGamePaused
+    {
+        get => menuPaused || LevelIntroTutorial.IsOpen;
+        private set => menuPaused = value;
+    }
+    private static bool menuPaused;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetState()
@@ -32,7 +37,7 @@ public class PauseMenuController : MonoBehaviour
 
     private void Update()
     {
-        if (loading || gameObject.scene != SceneManager.GetActiveScene() ||
+        if (LevelIntroTutorial.IsOpen || loading || gameObject.scene != SceneManager.GetActiveScene() ||
             Mouse.current == null || !Mouse.current.middleButton.wasPressedThisFrame)
             return;
 

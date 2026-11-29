@@ -22,6 +22,7 @@ public sealed class MainMenuController : MonoBehaviour
             return;
         }
         loading = true;
+        LevelIntroTutorial.RequestForNewGame();
         Time.timeScale = 1f;
         SceneManager.LoadSceneAsync(firstLevel, LoadSceneMode.Single);
     }

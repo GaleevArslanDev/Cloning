@@ -59,6 +59,9 @@ public class LevelManager : MonoBehaviour
 
     private IEnumerator Start()
     {
+        while (LevelIntroTutorial.IsOpen)
+            yield return null;
+
         if (level == null)
         {
             IsReady = true;
