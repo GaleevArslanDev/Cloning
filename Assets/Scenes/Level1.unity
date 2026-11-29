@@ -39803,23 +39803,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameAudioClips
   footsteps:
   - {fileID: 8300000, guid: 8e6b163b1f339804da2214756a64cbb2, type: 3}
+  footstepsVolume: 1
   falling: {fileID: 8300000, guid: 3ba0efa6aed21e640b3ca47b911f31cb, type: 3}
+  fallingVolume: 1
   climbing: {fileID: 8300000, guid: 5a5a42a7cacad2c42b31d534517cf9a6, type: 3}
+  climbingVolume: 1
   pickup: {fileID: 8300000, guid: f8936add3f59c8c439faa4293645fbdd, type: 3}
+  pickupVolume: 1
   drop: {fileID: 8300000, guid: f8936add3f59c8c439faa4293645fbdd, type: 3}
+  dropVolume: 1
   water: {fileID: 8300000, guid: b58ad119a04f953499096175403e7356, type: 3}
+  waterVolume: 1
   respawn: {fileID: 8300000, guid: 3c91964d3d506ee4fbdaebde3080f865, type: 3}
+  respawnVolume: 1
   platePressed: {fileID: 8300000, guid: 30eeb66838f784e4e85475eb28869d1e, type: 3}
+  platePressedVolume: 1
   plateReleased: {fileID: 8300000, guid: fdc45dfa203a6a54e9f0e6a919b45914, type: 3}
+  plateReleasedVolume: 1
   buttonPressed: {fileID: 8300000, guid: 65b2565b7d9112445afd927fadb4e5ce, type: 3}
+  buttonPressedVolume: 1
   buttonReleased: {fileID: 8300000, guid: 59473558c393a3f4882d23bd6412faa8, type: 3}
+  buttonReleasedVolume: 1
   laserLoop: {fileID: 8300000, guid: b9b5255fd2cd4b0498b3fd86a123c2fe, type: 3}
+  laserLoopVolume: 0.256
   laserReceived: {fileID: 8300000, guid: 277bdf2ea0783e440873bc6e5ccb7af2, type: 3}
+  laserReceivedVolume: 1
   floorMovement: {fileID: 8300000, guid: 1aac1458c609bc6489f86c3c07969447, type: 3}
+  floorMovementVolume: 1
   doorOpening: {fileID: 8300000, guid: d7620bfe0b4d2ea40976d1ba171bd2e7, type: 3}
+  doorOpeningVolume: 1
   flaskClosing: {fileID: 8300000, guid: 391af76a38bcd9d4e94b43b0667ea6b5, type: 3}
+  flaskClosingVolume: 1
   flaskOpening: {fileID: 8300000, guid: 088038c0d834a3948ba385ec8d4a8fb5, type: 3}
+  flaskOpeningVolume: 1
   rebuilding: {fileID: 8300000, guid: c73252ace6f6a644382ba3da23da99c9, type: 3}
+  rebuildingVolume: 1
   mainMenuSceneName: MainMenu
   mainMenuMusic:
     clip: {fileID: 8300000, guid: 49a0445a7c52f18418128a1631dc3b37, type: 3}
@@ -39828,16 +39846,16 @@ MonoBehaviour:
   levelMusicPause: 30
   levelMusic:
   - clip: {fileID: 8300000, guid: a2da05dbe650dfd4e83f52e8d03e3023, type: 3}
-    volume: 0.5
+    volume: 0.417
     transitionDuration: 3
   - clip: {fileID: 8300000, guid: f5125bd81f131d6499bfca1e85b52444, type: 3}
-    volume: 0.5
+    volume: 0.251
     transitionDuration: 3
   - clip: {fileID: 8300000, guid: d0089fdfffd40fa469ecf01ed40686d5, type: 3}
-    volume: 0.5
+    volume: 0.26
     transitionDuration: 3
   - clip: {fileID: 8300000, guid: 9c66c26c877f9af4cb60d2dae58a212c, type: 3}
-    volume: 0.5
+    volume: 0.257
     transitionDuration: 3
 --- !u!1 &739903216
 GameObject:
