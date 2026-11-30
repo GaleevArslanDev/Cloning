@@ -28,7 +28,8 @@ public class LevelFinishTrigger : MonoBehaviour
 
         PlayerMovement player = other.GetComponentInParent<PlayerMovement>();
 
-        if (player == null)
+        if (player == null || other.GetComponentInParent<CarryableItem>() != null ||
+            other.GetComponentInParent<ClonePlayback>() != null)
             return;
 
         activated = true;

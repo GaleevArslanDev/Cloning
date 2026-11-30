@@ -11,6 +11,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private CloneRecorder cloneRecorder;
     [SerializeField] private PlayerControlLock playerControl;
     [SerializeField] private RoomTransitionController roomTransition;
+    [SerializeField] private ElevatorCapsule startCapsule, finishCapsule;
     private AudioSource transitionAudioSource;
     private AudioClip flaskClosingSound;
     private AudioClip flaskOpeningSound;
@@ -97,6 +98,11 @@ public class LevelManager : MonoBehaviour
 
         if (shouldBuild && roomTransition != null)
             yield return roomTransition.BuildLevel();
+
+        if (startCapsule != null)
+            yield return startCapsule.OpenAtStart();
+        if (finishCapsule != null && playerControl != null)
+            finishCapsule.EnableApproach(playerControl.transform);
 
         if (cloneRecorder != null)
             cloneRecorder.BeginPreparedLevel();
@@ -193,6 +199,7 @@ public class LevelManager : MonoBehaviour
     )
     {
         isTransitioning = true;
+        if (finishCapsule != null) finishCapsule.Seal();
 
         if (cloneRecorder != null)
             cloneRecorder.EndCurrentLevel();
@@ -248,6 +255,7 @@ public class LevelManager : MonoBehaviour
             yield return new WaitForSeconds(level.FinishAnimationDuration);
         }
 
+        while (finishCapsule != null && !finishCapsule.IsClosed) yield return null;
         level.FinishFinishAnimation();
         string nextSceneName = level.NextSceneName != null
             ? level.NextSceneName.Trim()
