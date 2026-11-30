@@ -4,24 +4,24 @@ Shader "Custom/MirrorGlassURP"
     {
         [Enum(UnityEngine.Rendering.CullMode)] _GlassCull ("Face culling", Float) = 2
         [Header(Main Settings)]
-        _Reflectivity ("Зеркальность (Reflectivity)", Range(0, 1)) = 0.7
-        _GlassOpacity ("Стекольность / Плотность (Glass Opacity)", Range(0, 1)) = 0.15
-        _GlassTint ("Оттенок стекла (Glass Tint)", Color) = (0.88, 0.97, 0.94, 1)
+        _Reflectivity ("Зеркальность", Range(0, 1)) = 0.7
+        _GlassOpacity ("Стекольность", Range(0, 1)) = 0.15
+        _GlassTint ("Оттенок стекла", Color) = (0.88, 0.97, 0.94, 1)
 
         [Header(Warped Mirror Distortion)]
-        _Distortion ("Сила кривизны / Искажения", Range(0, 0.5)) = 0.08
+        _Distortion ("Искажения", Range(0, 0.5)) = 0.08
         _DistortionScale ("Частота волн неровности", Range(1, 30)) = 6.0
 
         [Header(Multi Layer Glass)]
-        _MultiGlassLayers ("Слои стекла (Двоение отражения)", Range(0, 0.15)) = 0.03
-        _FresnelPower ("Эффект Френеля (Зеркало под углом)", Range(0.5, 10)) = 2.5
-        _Smoothness ("Гладкость (Резкость отражения)", Range(0, 1)) = 0.98
+        _MultiGlassLayers ("Слои стекла", Range(0, 0.15)) = 0.03
+        _FresnelPower ("Зеркало под углом", Range(0.5, 10)) = 2.5
+        _Smoothness ("Гладкость", Range(0, 1)) = 0.98
 
         [Header(Fog and Dust)]
-        _DirtAmount ("Запотевание / Иней", Range(0, 1)) = 0.0
+        _DirtAmount ("Запотевание", Range(0, 1)) = 0.0
         _DirtColor ("Цвет запотевания", Color) = (1, 1, 1, 1)
 
-        [NoScaleOffset] _CustomReflectionCube ("Reflection Cubemap (Auto)", CUBE) = "" {}
+        [NoScaleOffset] _CustomReflectionCube ("Reflection Cubemap", CUBE) = "" {}
     }
 
     SubShader
