@@ -34,9 +34,10 @@ public sealed class LevelIntroTutorial : MonoBehaviour
         IsOpen = true;
     }
 
-    private void Update()
+    private void LateUpdate()
     {
-        if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
+        if ((Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame) ||
+            (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame))
             gameObject.SetActive(false);
     }
 
