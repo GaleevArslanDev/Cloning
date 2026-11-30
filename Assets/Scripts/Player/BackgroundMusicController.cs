@@ -8,6 +8,7 @@ public class BackgroundMusicController : MonoBehaviour
 
     private string menuScene;
     private BackgroundMusicTrack menuTrack;
+    private float levelStartDelay;
     private float levelPause;
     private BackgroundMusicTrack[] levelTracks;
     private int currentSourceIndex;
@@ -18,6 +19,7 @@ public class BackgroundMusicController : MonoBehaviour
     private float outgoingStartVolume;
     private float incomingTargetVolume;
     private float pauseTime;
+    private float currentPauseDuration;
     private bool menuMode;
     private bool started;
     private bool fading;
@@ -44,7 +46,7 @@ public class BackgroundMusicController : MonoBehaviour
 
     private void Update()
     {
-        if (!started || AudioListener.pause)
+        if ((!started && !waitingForNextTrack) || AudioListener.pause)
             return;
 
         if (fading)
@@ -79,7 +81,7 @@ public class BackgroundMusicController : MonoBehaviour
             : 0f;
 
         if (!source.isPlaying || remaining <= fadeOutDuration)
-            BeginTrackPause(nextIndex, fadeOutDuration);
+            BeginTrackPause(nextIndex, fadeOutDuration, levelPause);
     }
 
     public void Configure(GameAudioClips newSettings)
@@ -88,13 +90,15 @@ public class BackgroundMusicController : MonoBehaviour
             return;
 
         menuScene = newSettings.MainMenuSceneName;
+        levelStartDelay = newSettings.LevelMusicStartDelay;
+        levelPause = newSettings.LevelMusicPause;
+
         if (newSettings.MainMenuMusic?.Clip != null)
             menuTrack = newSettings.MainMenuMusic;
+
         if (newSettings.LevelMusic != null && newSettings.LevelMusic.Length > 0)
-        {
             levelTracks = newSettings.LevelMusic;
-            levelPause = newSettings.LevelMusicPause;
-        }
+
         ApplyScene(SceneManager.GetActiveScene());
     }
 
@@ -114,8 +118,11 @@ public class BackgroundMusicController : MonoBehaviour
             System.StringComparison.OrdinalIgnoreCase
         );
 
-        if (started && menuMode == shouldUseMenuMusic)
+        if ((started || waitingForNextTrack || fading) &&
+            menuMode == shouldUseMenuMusic)
+        {
             return;
+        }
 
         menuMode = shouldUseMenuMusic;
 
@@ -135,7 +142,7 @@ public class BackgroundMusicController : MonoBehaviour
             return;
         }
 
-        PlayLevelTrack(firstTrack);
+        BeginFirstTrack(firstTrack);
     }
 
     private void PlayLevelTrack(int index)
@@ -193,9 +200,37 @@ public class BackgroundMusicController : MonoBehaviour
         fading = true;
     }
 
-    private void BeginTrackPause(int nextIndex, float duration)
+    private void BeginFirstTrack(int firstTrack)
+    {
+        if (levelStartDelay <= 0f)
+        {
+            PlayLevelTrack(firstTrack);
+            return;
+        }
+
+        if (started && sources[currentSourceIndex].isPlaying)
+        {
+            float fadeOutDuration = currentTrack != null
+                ? currentTrack.TransitionDuration
+                : 0f;
+            BeginTrackPause(firstTrack, fadeOutDuration, levelStartDelay);
+            return;
+        }
+
+        pendingPlaylistIndex = firstTrack;
+        currentPauseDuration = levelStartDelay;
+        pauseTime = 0f;
+        waitingForNextTrack = true;
+    }
+
+    private void BeginTrackPause(
+        int nextIndex,
+        float duration,
+        float pauseDuration
+    )
     {
         pendingPlaylistIndex = nextIndex;
+        currentPauseDuration = Mathf.Clamp(pauseDuration, 0f, 600f);
         fadeDuration = Mathf.Clamp(duration, 0f, 30f);
         fadeTime = 0f;
         outgoingSourceIndex = currentSourceIndex;
@@ -266,13 +301,14 @@ public class BackgroundMusicController : MonoBehaviour
     {
         pauseTime += Time.unscaledDeltaTime;
 
-        if (pauseTime < levelPause)
+        if (pauseTime < currentPauseDuration)
             return;
 
         int nextIndex = pendingPlaylistIndex;
         waitingForNextTrack = false;
         pendingPlaylistIndex = -1;
         pauseTime = 0f;
+        currentPauseDuration = 0f;
         PlayLevelTrack(nextIndex);
     }
 
@@ -296,6 +332,7 @@ public class BackgroundMusicController : MonoBehaviour
         waitingForNextTrack = false;
         pendingPlaylistIndex = -1;
         pauseTime = 0f;
+        currentPauseDuration = 0f;
 
         if (!fading)
             return;
@@ -360,6 +397,7 @@ public class BackgroundMusicController : MonoBehaviour
         pendingPlaylistIndex = -1;
         currentTrack = null;
         pauseTime = 0f;
+        currentPauseDuration = 0f;
     }
 
     private AudioSource CreateSource()

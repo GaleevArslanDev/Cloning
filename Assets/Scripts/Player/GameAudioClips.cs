@@ -53,6 +53,7 @@ public class GameAudioClips : MonoBehaviour
     [Header("Music")]
     [SerializeField] private string mainMenuSceneName = "MainMenu";
     [SerializeField] private BackgroundMusicTrack mainMenuMusic = new BackgroundMusicTrack();
+    [SerializeField, Min(0f)] private float levelMusicStartDelay;
     [SerializeField, Min(0f)] private float levelMusicPause = 10f;
     [SerializeField] private BackgroundMusicTrack[] levelMusic;
 
@@ -107,6 +108,10 @@ public class GameAudioClips : MonoBehaviour
         ? "MainMenu"
         : mainMenuSceneName.Trim();
     public BackgroundMusicTrack MainMenuMusic => mainMenuMusic;
+    public float LevelMusicStartDelay => float.IsNaN(levelMusicStartDelay) ||
+                                         float.IsInfinity(levelMusicStartDelay)
+        ? 0f
+        : Mathf.Clamp(levelMusicStartDelay, 0f, 600f);
     public float LevelMusicPause => float.IsNaN(levelMusicPause) ||
                                     float.IsInfinity(levelMusicPause)
         ? 10f
