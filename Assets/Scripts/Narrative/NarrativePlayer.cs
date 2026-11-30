@@ -37,7 +37,7 @@ public class NarrativePlayer : MonoBehaviour
         if (keepBetweenScenes)
             DontDestroyOnLoad(gameObject);
 
-        voiceSource = PlayerAudioController.CreatePlayerSource();
+        voiceSource = GetOrCreateVoiceSource();
         SetPanelVisible(false);
     }
 
@@ -131,7 +131,7 @@ public class NarrativePlayer : MonoBehaviour
     private void ShowLine(NarrativeLine line)
     {
         if (voiceSource == null)
-            voiceSource = PlayerAudioController.CreatePlayerSource();
+            voiceSource = GetOrCreateVoiceSource();
 
         if (speakerText != null)
         {
@@ -153,6 +153,19 @@ public class NarrativePlayer : MonoBehaviour
             );
             voiceSource.PlayOneShot(line.Voice, volume);
         }
+    }
+
+    private AudioSource GetOrCreateVoiceSource()
+    {
+        AudioSource source = GetComponent<AudioSource>();
+
+        if (source == null)
+            source = gameObject.AddComponent<AudioSource>();
+
+        source.playOnAwake = false;
+        source.loop = false;
+        source.spatialBlend = 0f;
+        return source;
     }
 
     private void SetPanelVisible(bool visible)
