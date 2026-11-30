@@ -61539,6 +61539,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomTransitionController
   roomCubes: {fileID: 1131985134}
   levelObjectsRoot: {fileID: 1037443822}
+  startPlatform: {fileID: 0}
+  startLoweringDistance: 3
+  startLoweringDuration: 2
   roomMaterial: {fileID: 0}
   roomMaterials:
   - {fileID: 2100000, guid: 2eb9c77f1fc7f0841929afa928fdd0ad, type: 2}
@@ -114100,7 +114103,6 @@ GameObject:
   - component: {fileID: 2018234236}
   - component: {fileID: 2018234235}
   - component: {fileID: 2018234234}
-  - component: {fileID: 2018234233}
   m_Layer: 0
   m_Name: Start
   m_TagString: Untagged
@@ -114108,18 +114110,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2018234233
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2018234232}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c02f68a627bb43642970467eaa2c7014, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RecordingPlatformInteractable
 --- !u!65 &2018234234
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -114206,8 +114196,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2018234232}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -46.9, y: 7.907, z: 8.81}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -46.92097, y: 7.907, z: 8.78647}
   m_LocalScale: {x: 2, y: 0.0105, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -114215,7 +114205,7 @@ Transform:
   - {fileID: 1384487596}
   - {fileID: 1630551502}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1 &2023834131
 GameObject:
   m_ObjectHideFlags: 0

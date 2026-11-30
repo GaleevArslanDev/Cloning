@@ -48552,7 +48552,6 @@ GameObject:
   - component: {fileID: 675486361}
   - component: {fileID: 675486360}
   - component: {fileID: 675486359}
-  - component: {fileID: 675486358}
   m_Layer: 0
   m_Name: Start
   m_TagString: Untagged
@@ -48560,18 +48559,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &675486358
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 675486357}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c02f68a627bb43642970467eaa2c7014, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RecordingPlatformInteractable
 --- !u!65 &675486359
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -80737,15 +80724,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1151820612}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -53.83, y: 1.03, z: 9.71}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -53.850136, y: 1.03, z: 9.686525}
   m_LocalScale: {x: 2, y: 0.0105, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1900100011}
   - {fileID: 1418163540}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1 &1154354786
 GameObject:
   m_ObjectHideFlags: 0
@@ -94752,6 +94739,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomTransitionController
   roomCubes: {fileID: 1370236329}
   levelObjectsRoot: {fileID: 719348387}
+  startPlatform: {fileID: 0}
+  startLoweringDistance: 3
+  startLoweringDuration: 2
   roomMaterial: {fileID: 2100000, guid: 2eb9c77f1fc7f0841929afa928fdd0ad, type: 2}
   roomMaterials:
   - {fileID: 2100000, guid: 2eb9c77f1fc7f0841929afa928fdd0ad, type: 2}
@@ -130433,6 +130423,148 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1897077807}
   m_Mesh: {fileID: 4300000, guid: 5dd76c6be56086e45be8c579081c06e8, type: 2}
+--- !u!1001 &1900100000
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 675486362}
+    m_Modifications:
+    - target: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 66.666664
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.010335922
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.9524028
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.011755943
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2989450075061050947, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_Name
+      value: Start Elevator
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+--- !u!4 &1900100001 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+  m_PrefabInstance: {fileID: 1900100000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1900100002 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+  m_PrefabInstance: {fileID: 1900100000}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06f71a9180074335bdba833956a23c7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElevatorCapsule
+--- !u!1001 &1900100010
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1151820617}
+    m_Modifications:
+    - target: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 66.66666666666666
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.9523809523809523
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2989450075061050947, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_Name
+      value: Finish Elevator
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+--- !u!4 &1900100011 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+  m_PrefabInstance: {fileID: 1900100010}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1900100012 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+  m_PrefabInstance: {fileID: 1900100010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06f71a9180074335bdba833956a23c7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElevatorCapsule
 --- !u!1 &1901833448
 GameObject:
   m_ObjectHideFlags: 0
@@ -141032,11 +141164,11 @@ MonoBehaviour:
   cloneRecorder: {fileID: 0}
   playerControl: {fileID: 0}
   roomTransition: {fileID: 1370236328}
+  startCapsule: {fileID: 1900100002}
+  finishCapsule: {fileID: 1900100012}
   onLevelCompleted:
     m_PersistentCalls:
       m_Calls: []
-  startCapsule: {fileID: 1900100002}
-  finishCapsule: {fileID: 1900100012}
 --- !u!114 &2026211795
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149536,126 +149668,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7aa4bcb2567a4fbcba734461bc508834, type: 3}
---- !u!1001 &1900100000
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 675486362}
-    m_Modifications:
-    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.9523809523809523
-      objectReference: {fileID: 0}
-    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 66.66666666666666
-      objectReference: {fileID: 0}
-    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: mode
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2989450075061050947, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_Name
-      value: Start Elevator
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
---- !u!4 &1900100001 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-  m_PrefabInstance: {fileID: 1900100000}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1900100002 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-  m_PrefabInstance: {fileID: 1900100000}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_Script: {fileID: 11500000, guid: 06f71a9180074335bdba833956a23c7b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ElevatorCapsule
---- !u!1001 &1900100010
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1151820617}
-    m_Modifications:
-    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.9523809523809523
-      objectReference: {fileID: 0}
-    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 66.66666666666666
-      objectReference: {fileID: 0}
-    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2989450075061050947, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: m_Name
-      value: Finish Elevator
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
---- !u!4 &1900100011 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-  m_PrefabInstance: {fileID: 1900100010}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1900100012 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-  m_PrefabInstance: {fileID: 1900100010}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_Script: {fileID: 11500000, guid: 06f71a9180074335bdba833956a23c7b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ElevatorCapsule
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

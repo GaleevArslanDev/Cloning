@@ -132,7 +132,7 @@ Material:
     - _EnvironmentReflections: 1
     - _FresnelPower: 10
     - _Ghosting: 0.003
-    - _GlassCull: 0
+    - _GlassCull: 2
     - _GlassOpacity: 0.38
     - _GlossMapScale: 0
     - _Glossiness: 0
