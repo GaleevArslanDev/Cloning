@@ -6,7 +6,10 @@ public class BackgroundMusicController : MonoBehaviour
 {
     private readonly AudioSource[] sources = new AudioSource[2];
 
-    private GameAudioClips settings;
+    private string menuScene;
+    private BackgroundMusicTrack menuTrack;
+    private float levelPause;
+    private BackgroundMusicTrack[] levelTracks;
     private int currentSourceIndex;
     private int outgoingSourceIndex = -1;
     private int playlistIndex = -1;
@@ -41,7 +44,7 @@ public class BackgroundMusicController : MonoBehaviour
 
     private void Update()
     {
-        if (!started || settings == null || AudioListener.pause)
+        if (!started || AudioListener.pause)
             return;
 
         if (fading)
@@ -84,7 +87,14 @@ public class BackgroundMusicController : MonoBehaviour
         if (newSettings == null)
             return;
 
-        settings = newSettings;
+        menuScene = newSettings.MainMenuSceneName;
+        if (newSettings.MainMenuMusic?.Clip != null)
+            menuTrack = newSettings.MainMenuMusic;
+        if (newSettings.LevelMusic != null && newSettings.LevelMusic.Length > 0)
+        {
+            levelTracks = newSettings.LevelMusic;
+            levelPause = newSettings.LevelMusicPause;
+        }
         ApplyScene(SceneManager.GetActiveScene());
     }
 
@@ -95,12 +105,12 @@ public class BackgroundMusicController : MonoBehaviour
 
     private void ApplyScene(Scene scene)
     {
-        if (settings == null)
+        if (menuScene == null)
             return;
 
         bool shouldUseMenuMusic = string.Equals(
             scene.name,
-            settings.MainMenuSceneName,
+            menuScene,
             System.StringComparison.OrdinalIgnoreCase
         );
 
@@ -112,7 +122,7 @@ public class BackgroundMusicController : MonoBehaviour
         if (menuMode)
         {
             playlistIndex = -1;
-            PlayTrack(settings.MainMenuMusic, true);
+            PlayTrack(menuTrack, true);
             return;
         }
 
@@ -130,7 +140,7 @@ public class BackgroundMusicController : MonoBehaviour
 
     private void PlayLevelTrack(int index)
     {
-        BackgroundMusicTrack[] tracks = settings.LevelMusic;
+        BackgroundMusicTrack[] tracks = levelTracks;
 
         if (tracks == null || index < 0 || index >= tracks.Length)
             return;
@@ -256,7 +266,7 @@ public class BackgroundMusicController : MonoBehaviour
     {
         pauseTime += Time.unscaledDeltaTime;
 
-        if (pauseTime < settings.LevelMusicPause)
+        if (pauseTime < levelPause)
             return;
 
         int nextIndex = pendingPlaylistIndex;
@@ -310,7 +320,7 @@ public class BackgroundMusicController : MonoBehaviour
 
     private int FindPlayableTrack(int startIndex)
     {
-        BackgroundMusicTrack[] tracks = settings != null ? settings.LevelMusic : null;
+        BackgroundMusicTrack[] tracks = levelTracks;
 
         if (tracks == null || tracks.Length == 0)
             return -1;

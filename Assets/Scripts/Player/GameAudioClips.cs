@@ -4,6 +4,7 @@ using UnityEngine;
 public class GameAudioClips : MonoBehaviour
 {
     private static GameAudioClips instance;
+    private static BackgroundMusicController musicController;
 
     [Header("Player")]
     [SerializeField] private AudioClip[] footsteps;
@@ -114,21 +115,14 @@ public class GameAudioClips : MonoBehaviour
 
     private void Awake()
     {
-        if (instance != null && instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
         instance = this;
-        DontDestroyOnLoad(gameObject);
-
-        BackgroundMusicController musicController =
-            GetComponent<BackgroundMusicController>();
-
+        // Audio settings are authored on the player, which belongs to this scene.
         if (musicController == null)
-            musicController = gameObject.AddComponent<BackgroundMusicController>();
-
+        {
+            var musicRoot = new GameObject("Background Music");
+            DontDestroyOnLoad(musicRoot);
+            musicController = musicRoot.AddComponent<BackgroundMusicController>();
+        }
         musicController.Configure(this);
     }
 

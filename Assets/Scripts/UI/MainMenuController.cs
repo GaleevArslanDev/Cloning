@@ -8,6 +8,13 @@ public sealed class MainMenuController : MonoBehaviour
     private void Awake()
     {
         Time.timeScale = 1f;
+        var previousNarrative = NarrativePlayer.Instance;
+        if (previousNarrative != null)
+        {
+            previousNarrative.Stop();
+            Destroy(previousNarrative.gameObject);
+        }
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
