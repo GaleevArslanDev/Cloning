@@ -40178,6 +40178,9 @@ MonoBehaviour:
     transitionDuration: 2
   levelMusicPause: 30
   levelMusic:
+  - clip: {fileID: 0}
+    volume: 0.257
+    transitionDuration: 3
   - clip: {fileID: 8300000, guid: a2da05dbe650dfd4e83f52e8d03e3023, type: 3}
     volume: 0.417
     transitionDuration: 3

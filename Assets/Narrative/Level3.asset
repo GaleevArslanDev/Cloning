@@ -18,7 +18,7 @@ MonoBehaviour:
       \u0412\u044B \u0434\u043E\u0431\u0440\u0430\u043B\u0438\u0441\u044C \u0434\u043E
       \u0442\u0440\u0435\u0442\u044C\u0435\u0433\u043E, \u0437\u0430\u043A\u043B\u044E\u0447\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0433\u043E
       \u0438\u0441\u043F\u044B\u0442\u0430\u043D\u0438\u044F."
-    voice: {fileID: 0}
+    voice: {fileID: 8300000, guid: 3ebdd64f23f19c94fb34e204c3e897a3, type: 3}
     delayBefore: 0
     duration: 5
     delayAfter: 0
@@ -30,7 +30,7 @@ MonoBehaviour:
       \u043A \u0432\u0430\u0448\u0438\u043C \u043D\u0435\u043B\u0435\u043F\u044B\u043C
       \u043F\u043E\u043F\u044B\u0442\u043A\u0430\u043C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0430\u0442\u044C
       \u0440\u0430\u0437\u0443\u043C\u043D\u0443\u044E \u0434\u0435\u044F\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C."
-    voice: {fileID: 0}
+    voice: {fileID: 8300000, guid: 0d40c93ed8e8888469ae204f99f70685, type: 3}
     delayBefore: 0
     duration: 5
     delayAfter: 0
@@ -38,7 +38,7 @@ MonoBehaviour:
     text: "\u041F\u043E\u0441\u043B\u0435 \u044D\u0442\u043E\u0433\u043E \u0443\u0440\u043E\u0432\u043D\u044F
       \u043D\u0430\u0448\u0438 \u043F\u0443\u0442\u0438 \u0440\u0430\u0437\u043E\u0439\u0434\u0443\u0442\u0441\u044F.
       \u0412\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u0435 \u0441\u0432\u043E\u0431\u043E\u0434\u0443."
-    voice: {fileID: 0}
+    voice: {fileID: 8300000, guid: c855f315fe2ad42438a73a819c0459a1, type: 3}
     delayBefore: 0
     duration: 5
     delayAfter: 0
@@ -49,7 +49,7 @@ MonoBehaviour:
       \u0441\u0442\u0438\u043C\u0443\u043B\u0438\u0440\u0443\u044E\u0449\u0438\u043C.
       \u041D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, \u043D\u0430\u0431\u043B\u044E\u0434\u0430\u0442\u044C
       \u0437\u0430 \u0432\u044B\u0441\u044B\u0445\u0430\u043D\u0438\u0435\u043C \u043A\u0440\u0430\u0441\u043A\u0438."
-    voice: {fileID: 0}
+    voice: {fileID: 8300000, guid: 5656fe98cf4f61341904a5750bde9c33, type: 3}
     delayBefore: 0
     duration: 5
     delayAfter: 0
