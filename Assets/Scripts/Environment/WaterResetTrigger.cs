@@ -34,10 +34,29 @@ public class WaterResetTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        TryReset(other);
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        // A rider can mount after the clone has already entered the trigger.
+        TryReset(other);
+    }
+
+    private void TryReset(Collider other)
+    {
         if (resetting)
             return;
 
         CloneRecorder recorder = other.GetComponentInParent<CloneRecorder>();
+
+        if (recorder == null)
+        {
+            // Mounting disables the player's controller, so water may only see the clone.
+            ClonePlayback clone = other.GetComponentInParent<ClonePlayback>();
+            if (clone != null)
+                recorder = clone.GetComponentInChildren<CloneRecorder>();
+        }
 
         if (recorder == null)
             return;

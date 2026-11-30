@@ -357,6 +357,11 @@ public class ClonePlayback : MonoBehaviour
 
         isFinished = true;
 
+        // A mounted player is parented under this clone. Detach while both are active.
+        PlayerClimber rider = GetComponentInChildren<PlayerClimber>();
+        if (rider != null)
+            rider.DismountFrom(this);
+
         Cleanup();
         gameObject.SetActive(false);
         Destroy(gameObject);
