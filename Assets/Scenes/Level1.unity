@@ -40033,8 +40033,8 @@ MonoBehaviour:
   interactionPanel: {fileID: 1866928188}
   interactionPanelImage: {fileID: 1866928190}
   mouseButtonImage: {fileID: 638977904}
-  hoverColor: {r: 1, g: 1, b: 1, a: 1}
-  interactionColor: {r: 1, g: 0.9490197, b: 0.5176471, a: 1}
+  hoverColor: {r: 1, g: 1, b: 1, a: 0}
+  interactionColor: {r: 1, g: 0.9490197, b: 0.5176471, a: 0}
   playerCarry: {fileID: 739327718}
   playerClimber: {fileID: 739327719}
 --- !u!114 &739327722
@@ -40163,7 +40163,7 @@ MonoBehaviour:
   laserReceived: {fileID: 8300000, guid: 277bdf2ea0783e440873bc6e5ccb7af2, type: 3}
   laserReceivedVolume: 1
   floorMovement: {fileID: 8300000, guid: 1aac1458c609bc6489f86c3c07969447, type: 3}
-  floorMovementVolume: 1
+  floorMovementVolume: 0.561
   doorOpening: {fileID: 8300000, guid: d7620bfe0b4d2ea40976d1ba171bd2e7, type: 3}
   doorOpeningVolume: 1
   flaskClosing: {fileID: 8300000, guid: 391af76a38bcd9d4e94b43b0667ea6b5, type: 3}
@@ -99137,7 +99137,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
