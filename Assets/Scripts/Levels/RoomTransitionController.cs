@@ -530,10 +530,14 @@ public class RoomTransitionController : MonoBehaviour
 
             item.KinematicStates[i] = body.isKinematic;
             item.GravityStates[i] = body.useGravity;
+            if (!body.isKinematic)
+            {
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+            }
+
             body.isKinematic = true;
             body.useGravity = false;
-            body.linearVelocity = Vector3.zero;
-            body.angularVelocity = Vector3.zero;
         }
 
         item.Behaviours = item.GameObject.GetComponentsInChildren<MonoBehaviour>(true);
