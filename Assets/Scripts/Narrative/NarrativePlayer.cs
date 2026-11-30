@@ -12,6 +12,7 @@ public class NarrativePlayer : MonoBehaviour
     [SerializeField] private GameObject phrasePanel;
     [SerializeField] private Text speakerText;
     [SerializeField] private Text phraseText;
+    [SerializeField, Min(0f)] private float dialogueVolume = 1f;
     private AudioSource voiceSource;
     [SerializeField] private UnityEvent onSequenceStarted;
     [SerializeField] private UnityEvent onSequenceFinished;
@@ -145,8 +146,12 @@ public class NarrativePlayer : MonoBehaviour
 
         if (voiceSource != null && line.Voice != null)
         {
-            voiceSource.clip = line.Voice;
-            voiceSource.Play();
+            float volume = Mathf.Clamp(
+                SaveDataValidator.Finite(dialogueVolume, 1f),
+                0f,
+                10f
+            );
+            voiceSource.PlayOneShot(line.Voice, volume);
         }
     }
 
