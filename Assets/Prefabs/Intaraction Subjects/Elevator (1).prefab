@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5650841929043047180}
   - component: {fileID: 963386989433003851}
   - component: {fileID: 5084127227082022664}
+  - component: {fileID: 908270012}
   m_Layer: 0
   m_Name: Cube.030
   m_TagString: Untagged
@@ -27,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 680126508290634615}
   serializedVersion: 2
   m_LocalRotation: {x: 0.70710695, y: 0, z: 0, w: 0.7071066}
-  m_LocalPosition: {x: 0, y: 0.5510819, z: 0}
+  m_LocalPosition: {x: 0, y: 4, z: 0}
   m_LocalScale: {x: 150, y: 150, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -66,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 83da4e55b6a59e7479fad24635f5b08e, type: 2}
+  - {fileID: 2100000, guid: 0f90c0defc2e45cdaddc3caf1aaab566, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -876,3 +877,16 @@ MonoBehaviour:
   openingRadius: 3.5
   openingSpeed: 3.5
   closingSpeed: 1.5
+--- !u!65 &908270012
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 680126508290634615}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0004, y: 0.008519603, z: 0.034500014}
+  m_Center: {x: -0.008601906, y: 0, z: 0.020750007}

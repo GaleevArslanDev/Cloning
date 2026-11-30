@@ -43,9 +43,9 @@ public sealed class ElevatorCapsule : MonoBehaviour
 
     private void Sample()
     {
-        // CapsuleOpen ends at the lowered pose and CapsuleClose starts there.
-        opening.SetTime((1.0 - progress) * openingClip.length);
-        closing.SetTime(progress * closingClip.length);
+        // The door retracts below the platform as CapsuleOpen advances.
+        opening.SetTime(progress * openingClip.length);
+        closing.SetTime((1.0 - progress) * closingClip.length);
         graph.Evaluate(0f);
     }
 
@@ -65,6 +65,7 @@ public sealed class ElevatorCapsule : MonoBehaviour
 
     public void Seal()
     {
+        if (mode != CapsuleMode.Finish) return;
         State = CapsuleState.FinishLocked;
         approachEnabled = false;
         targetOpen = false;

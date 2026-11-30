@@ -105933,18 +105933,6 @@ PrefabInstance:
       propertyPath: mode
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: closingClip
-      value: 
-      objectReference: {fileID: 7400000, guid: 2d4e8c41829cbb44fa6e9e4f5027e99f, type: 2}
-    - target: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: openingClip
-      value: 
-      objectReference: {fileID: 7400000, guid: 80e67ca8e90030d40b3c7f0a98895d4d, type: 2}
-    - target: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: openingRadius
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.35
@@ -106005,10 +105993,6 @@ PrefabInstance:
     - target: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: mode
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
-      propertyPath: openingRadius
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalScale.x

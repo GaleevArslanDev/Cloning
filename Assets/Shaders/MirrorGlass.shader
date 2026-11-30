@@ -2,6 +2,7 @@ Shader "Custom/MirrorGlassURP"
 {
     Properties
     {
+        [Enum(UnityEngine.Rendering.CullMode)] _GlassCull ("Face culling", Float) = 2
         [Header(Main Settings)]
         _Reflectivity ("Зеркальность (Reflectivity)", Range(0, 1)) = 0.7
         _GlassOpacity ("Стекольность / Плотность (Glass Opacity)", Range(0, 1)) = 0.15
@@ -38,7 +39,7 @@ Shader "Custom/MirrorGlassURP"
             Tags { "LightMode" = "UniversalForward" }
             Blend SrcAlpha OneMinusSrcAlpha
             ZWrite Off
-            Cull Back
+            Cull [_GlassCull]
 
             HLSLPROGRAM
             #pragma vertex vert
