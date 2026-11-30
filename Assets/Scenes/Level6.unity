@@ -44046,6 +44046,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 49a0445a7c52f18418128a1631dc3b37, type: 3}
     volume: 0.5
     transitionDuration: 2
+  levelMusicStartDelay: 30
   levelMusicPause: 30
   levelMusic:
   - clip: {fileID: 8300000, guid: a2da05dbe650dfd4e83f52e8d03e3023, type: 3}

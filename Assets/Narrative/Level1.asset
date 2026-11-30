@@ -19,7 +19,7 @@ MonoBehaviour:
       \u0441 \u043F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u0435\u043C \u043D\u0430
       \u0441\u0432\u0435\u0442!"
     voice: {fileID: 8300000, guid: 9540bbe286cd3174a8ce6e3d340591a6, type: 3}
-    delayBefore: 0
+    delayBefore: 5
     duration: 5
     delayAfter: 0
   - speaker: "\u0421\u0438\u0441\u0442\u0435\u043C\u0430"

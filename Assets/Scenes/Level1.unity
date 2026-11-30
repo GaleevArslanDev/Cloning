@@ -35431,6 +35431,7 @@ MonoBehaviour:
   phrasePanel: {fileID: 622436113}
   speakerText: {fileID: 1095313311}
   phraseText: {fileID: 902994036}
+  dialogueVolume: 5
   onSequenceStarted:
     m_PersistentCalls:
       m_Calls: []
@@ -40170,7 +40171,7 @@ MonoBehaviour:
   flaskOpening: {fileID: 8300000, guid: 088038c0d834a3948ba385ec8d4a8fb5, type: 3}
   flaskOpeningVolume: 1
   rebuilding: {fileID: 8300000, guid: c73252ace6f6a644382ba3da23da99c9, type: 3}
-  rebuildingVolume: 1
+  rebuildingVolume: 0.151
   mainMenuSceneName: MainMenu
   mainMenuMusic:
     clip: {fileID: 8300000, guid: 49a0445a7c52f18418128a1631dc3b37, type: 3}
