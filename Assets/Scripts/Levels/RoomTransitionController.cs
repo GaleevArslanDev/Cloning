@@ -9,6 +9,9 @@ public class RoomTransitionController : MonoBehaviour
 
     [SerializeField] private RoomCubeField roomCubes;
     [SerializeField] private Transform levelObjectsRoot;
+    [SerializeField] private Transform startPlatform;
+    [SerializeField, Min(0f)] private float startLoweringDistance = 3f;
+    [SerializeField, Min(0f)] private float startLoweringDuration = 2f;
     [SerializeField, HideInInspector] private Material roomMaterial;
     [SerializeField] private Material[] roomMaterials;
     [SerializeField] private Color transitionColor = Color.white;
@@ -25,6 +28,7 @@ public class RoomTransitionController : MonoBehaviour
 
     private readonly List<TransitionObject> objects = new List<TransitionObject>();
     private readonly List<TransitionMaterial> transitionMaterials = new List<TransitionMaterial>();
+    private Vector3 startPlatformPosition;
 
     private Transform FlatRoomCenter => roomCubes != null
         ? roomCubes.FlatRoomCenter
@@ -97,6 +101,16 @@ public class RoomTransitionController : MonoBehaviour
             0f,
             10000f
         );
+        startLoweringDistance = Mathf.Clamp(
+            SaveDataValidator.Finite(startLoweringDistance, 3f),
+            0f,
+            10000f
+        );
+        startLoweringDuration = Mathf.Clamp(
+            SaveDataValidator.Finite(startLoweringDuration, 2f),
+            0f,
+            300f
+        );
 
         GameAudioClips audioClips = GameAudioClips.Instance;
 
@@ -112,6 +126,18 @@ public class RoomTransitionController : MonoBehaviour
         if (roomCubes == null)
             roomCubes = FindFirstObjectByType<RoomCubeField>();
 
+        if (startPlatform == null)
+        {
+            RecordingPlatformInteractable platform =
+                FindFirstObjectByType<RecordingPlatformInteractable>();
+
+            if (platform != null)
+                startPlatform = platform.transform;
+        }
+
+        if (startPlatform != null)
+            startPlatformPosition = startPlatform.position;
+
         CaptureMaterialColors();
         CaptureObjects();
     }
@@ -121,7 +147,14 @@ public class RoomTransitionController : MonoBehaviour
         Coroutine colorAnimation = StartMaterialAnimation(true);
         StartRebuildSound();
         PrepareObjects(false);
+        Coroutine startAnimation = startPlatform != null
+            ? StartCoroutine(LowerStartPlatform())
+            : null;
         yield return AnimateObjects(0f, 1f);
+
+        if (startAnimation != null)
+            yield return startAnimation;
+
         yield return AnimateRoom(0f, 1f);
         yield return AnimateBreathing(1f, 0f);
 
@@ -311,6 +344,12 @@ public class RoomTransitionController : MonoBehaviour
 
         foreach (Transform child in levelObjectsRoot)
         {
+            if (startPlatform != null &&
+                (child == startPlatform || startPlatform.IsChildOf(child)))
+            {
+                continue;
+            }
+
             objects.Add(new TransitionObject
             {
                 GameObject = child.gameObject,
@@ -319,6 +358,31 @@ public class RoomTransitionController : MonoBehaviour
                 FinalRotation = child.rotation
             });
         }
+    }
+
+    private IEnumerator LowerStartPlatform()
+    {
+        if (startPlatform == null)
+            yield break;
+
+        Vector3 from = startPlatform.position;
+        Vector3 down = FlatRoomCenter != null
+            ? -FlatRoomCenter.up
+            : Vector3.down;
+        Vector3 to = startPlatformPosition + down * startLoweringDistance;
+        float duration = Mathf.Max(0.01f, startLoweringDuration);
+        float elapsed = 0f;
+
+        while (elapsed < duration && startPlatform != null)
+        {
+            elapsed += Time.deltaTime;
+            float progress = Smooth(Mathf.Clamp01(elapsed / duration));
+            startPlatform.position = Vector3.Lerp(from, to, progress);
+            yield return null;
+        }
+
+        if (startPlatform != null)
+            startPlatform.position = to;
     }
 
     private void PrepareObjects(bool useFinalPose)
