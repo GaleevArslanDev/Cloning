@@ -2,11 +2,15 @@ Shader "Custom/MirrorGlassURP"
 {
     Properties
     {
-        [Enum(UnityEngine.Rendering.CullMode)] _GlassCull ("Face culling", Float) = 2
         [Header(Main Settings)]
         _Reflectivity ("Зеркальность", Range(0, 1)) = 0.7
         _GlassOpacity ("Стекольность", Range(0, 1)) = 0.15
         _GlassTint ("Оттенок стекла", Color) = (0.88, 0.97, 0.94, 1)
+
+        [Header(Rendering Side)]
+        [Toggle(INVERT_FACES)] _InvertFaces ("Рендер изнутри", Float) = 1
+        [Enum(UnityEngine.Rendering.CullMode)] _GlassCullFront ("Отсечение граней снаружи", Float) = 1
+        [Enum(UnityEngine.Rendering.CullMode)] _GlassCullBack ("Отсечение граней основное", Float) = 1
 
         [Header(Warped Mirror Distortion)]
         _Distortion ("Искажения", Range(0, 0.5)) = 0.08
@@ -39,11 +43,12 @@ Shader "Custom/MirrorGlassURP"
             Tags { "LightMode" = "UniversalForward" }
             Blend SrcAlpha OneMinusSrcAlpha
             ZWrite Off
-            Cull [_GlassCull]
+            Cull [_GlassCullFront]
 
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma shader_feature_local_fragment INVERT_FACES
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
@@ -79,6 +84,9 @@ Shader "Custom/MirrorGlassURP"
                 float _Smoothness;
                 float _DirtAmount;
                 float4 _DirtColor;
+                float _GlassCullFront;
+                float _GlassCullBack;
+                float _InvertFaces;
             CBUFFER_END
 
             float Hash21(float2 p)
@@ -119,6 +127,10 @@ Shader "Custom/MirrorGlassURP"
             {
                 float3 baseNormalWS = normalize(input.normalWS);
                 float3 viewDirWS = normalize(input.viewDirWS);
+
+            #ifdef INVERT_FACES
+                baseNormalWS = -baseNormalWS;
+            #endif
 
                 float3 p = input.positionOS * _DistortionScale;
                 float3 waveOffset = float3(

@@ -24,7 +24,8 @@ Material:
   m_Shader: {fileID: 4800000, guid: 61c53fddc442c394e85d24e5945bdffb, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - INVERT_FACES
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -133,10 +134,13 @@ Material:
     - _FresnelPower: 10
     - _Ghosting: 0.003
     - _GlassCull: 2
+    - _GlassCullBack: 1
+    - _GlassCullFront: 1
     - _GlassOpacity: 0.065
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
+    - _InvertFaces: 1
     - _Metallic: 0
     - _MultiGlassLayers: 0.1038
     - _NormalTiling: 1

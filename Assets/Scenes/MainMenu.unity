@@ -37974,6 +37974,8 @@ MonoBehaviour:
   cloneRecorder: {fileID: 0}
   playerControl: {fileID: 0}
   roomTransition: {fileID: 1156316049}
+  startCapsule: {fileID: 0}
+  finishCapsule: {fileID: 0}
   onLevelCompleted:
     m_PersistentCalls:
       m_Calls: []
@@ -67370,6 +67372,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomTransitionController
   roomCubes: {fileID: 1156316051}
   levelObjectsRoot: {fileID: 1879565372}
+  startPlatform: {fileID: 0}
+  startLoweringDistance: 3
+  startLoweringDuration: 2
+  finishPlatform: {fileID: 0}
+  finishRisingDistance: 3
+  finishRisingDuration: 2
   roomMaterial: {fileID: 2100000, guid: 2eb9c77f1fc7f0841929afa928fdd0ad, type: 2}
   roomMaterials:
   - {fileID: 2100000, guid: 2eb9c77f1fc7f0841929afa928fdd0ad, type: 2}
