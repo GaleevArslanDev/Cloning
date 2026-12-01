@@ -81366,6 +81366,9 @@ MonoBehaviour:
   startPlatform: {fileID: 1304939420}
   startLoweringDistance: 4
   startLoweringDuration: 3
+  finishPlatform: {fileID: 1690285263}
+  finishRisingDistance: 4
+  finishRisingDuration: 3
   roomMaterial: {fileID: 2100000, guid: 2eb9c77f1fc7f0841929afa928fdd0ad, type: 2}
   roomMaterials:
   - {fileID: 2100000, guid: 2eb9c77f1fc7f0841929afa928fdd0ad, type: 2}
@@ -132337,7 +132340,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalScale.y
-      value: 66.66666666666666
+      value: 66.666664
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalScale.z
@@ -132349,7 +132352,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.9523809523809523
+      value: 0.95238096
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalPosition.z

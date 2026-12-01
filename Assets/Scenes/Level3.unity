@@ -115847,6 +115847,9 @@ MonoBehaviour:
   startPlatform: {fileID: 573708426}
   startLoweringDistance: 4
   startLoweringDuration: 3
+  finishPlatform: {fileID: 1623460927}
+  finishRisingDistance: 4
+  finishRisingDuration: 3
   roomMaterial: {fileID: 2100000, guid: 2eb9c77f1fc7f0841929afa928fdd0ad, type: 2}
   roomMaterials:
   - {fileID: 2100000, guid: 2eb9c77f1fc7f0841929afa928fdd0ad, type: 2}
