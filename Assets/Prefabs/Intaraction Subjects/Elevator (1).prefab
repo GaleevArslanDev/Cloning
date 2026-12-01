@@ -371,8 +371,8 @@ MonoBehaviour:
   openingClip: {fileID: 7400000, guid: 2d4e8c41829cbb44fa6e9e4f5027e99f, type: 2}
   closingClip: {fileID: 7400000, guid: 80e67ca8e90030d40b3c7f0a98895d4d, type: 2}
   startupDelay: 0.25
-  openingRadius: 3.5
-  openingSpeed: 3.5
+  openingRadius: 5
+  openingSpeed: 2
   closingSpeed: 1.5
 --- !u!65 &143951762186913129
 BoxCollider:

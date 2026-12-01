@@ -44032,7 +44032,7 @@ MonoBehaviour:
   laserReceived: {fileID: 8300000, guid: 277bdf2ea0783e440873bc6e5ccb7af2, type: 3}
   laserReceivedVolume: 1
   floorMovement: {fileID: 8300000, guid: 1aac1458c609bc6489f86c3c07969447, type: 3}
-  floorMovementVolume: 0.561
+  floorMovementVolume: 0.356
   doorOpening: {fileID: 8300000, guid: d7620bfe0b4d2ea40976d1ba171bd2e7, type: 3}
   doorOpeningVolume: 1
   flaskClosing: {fileID: 8300000, guid: 391af76a38bcd9d4e94b43b0667ea6b5, type: 3}
@@ -44047,7 +44047,7 @@ MonoBehaviour:
     volume: 0.5
     transitionDuration: 2
   levelMusicStartDelay: 30
-  levelMusicPause: 30
+  levelMusicPause: 45
   levelMusic:
   - clip: {fileID: 0}
     volume: 0.257
@@ -61539,9 +61539,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomTransitionController
   roomCubes: {fileID: 1131985134}
   levelObjectsRoot: {fileID: 1037443822}
-  startPlatform: {fileID: 0}
-  startLoweringDistance: 3
-  startLoweringDuration: 2
+  startPlatform: {fileID: 2018234237}
+  startLoweringDistance: 4
+  startLoweringDuration: 3
   roomMaterial: {fileID: 0}
   roomMaterials:
   - {fileID: 2100000, guid: 2eb9c77f1fc7f0841929afa928fdd0ad, type: 2}

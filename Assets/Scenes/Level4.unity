@@ -104658,7 +104658,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalScale.y
-      value: 66.66666666666666
+      value: 66.666664
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalScale.z
@@ -104666,15 +104666,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.009496689
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.9523809523809523
+      value: 0.9524028
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalPosition.z
+      value: -0.011679649
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalRotation.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 2989450075061050947, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_Name
@@ -111355,9 +111375,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomTransitionController
   roomCubes: {fileID: 2005043108}
   levelObjectsRoot: {fileID: 204420731}
-  startPlatform: {fileID: 0}
-  startLoweringDistance: 3
-  startLoweringDuration: 2
+  startPlatform: {fileID: 1607532000}
+  startLoweringDistance: 4
+  startLoweringDuration: 3
   roomMaterial: {fileID: 0}
   roomMaterials:
   - {fileID: 2100000, guid: ecd496c887e53cd479ae4a50e0fb7f12, type: 2}

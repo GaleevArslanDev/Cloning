@@ -2921,7 +2921,7 @@ MonoBehaviour:
   laserReceived: {fileID: 8300000, guid: 277bdf2ea0783e440873bc6e5ccb7af2, type: 3}
   laserReceivedVolume: 1
   floorMovement: {fileID: 8300000, guid: 1aac1458c609bc6489f86c3c07969447, type: 3}
-  floorMovementVolume: 0.561
+  floorMovementVolume: 0.356
   doorOpening: {fileID: 8300000, guid: d7620bfe0b4d2ea40976d1ba171bd2e7, type: 3}
   doorOpeningVolume: 1
   flaskClosing: {fileID: 8300000, guid: 391af76a38bcd9d4e94b43b0667ea6b5, type: 3}
@@ -2936,7 +2936,7 @@ MonoBehaviour:
     volume: 0.5
     transitionDuration: 2
   levelMusicStartDelay: 30
-  levelMusicPause: 30
+  levelMusicPause: 45
   levelMusic:
   - clip: {fileID: 0}
     volume: 0.257
@@ -51560,9 +51560,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomTransitionController
   roomCubes: {fileID: 963989373}
   levelObjectsRoot: {fileID: 1111170981}
-  startPlatform: {fileID: 1900100001}
-  startLoweringDistance: 3
-  startLoweringDuration: 2
+  startPlatform: {fileID: 596341419}
+  startLoweringDistance: 5
+  startLoweringDuration: 4
   roomMaterial: {fileID: 2100000, guid: 2eb9c77f1fc7f0841929afa928fdd0ad, type: 2}
   roomMaterials:
   - {fileID: 2100000, guid: 2eb9c77f1fc7f0841929afa928fdd0ad, type: 2}
@@ -105357,7 +105357,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalScale.y
-      value: 66.66666666666666
+      value: 66.666664
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalScale.z
@@ -105365,15 +105365,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.021993637
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.9523809523809523
+      value: 0.9524028
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalPosition.z
+      value: -0.0011997223
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalRotation.w
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
       objectReference: {fileID: 0}
     - target: {fileID: 2989450075061050947, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_Name
@@ -105411,6 +105431,10 @@ PrefabInstance:
     - target: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 908270011, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
+      propertyPath: openingRadius
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1829816780761625591, guid: cf8dba3c0ced76843a153a59204fe079, type: 3}
       propertyPath: m_LocalScale.x
