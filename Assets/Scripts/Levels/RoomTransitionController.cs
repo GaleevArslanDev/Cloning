@@ -12,6 +12,9 @@ public class RoomTransitionController : MonoBehaviour
     [SerializeField] private Transform startPlatform;
     [SerializeField, Min(0f)] private float startLoweringDistance = 3f;
     [SerializeField, Min(0f)] private float startLoweringDuration = 2f;
+    [SerializeField] private Transform finishPlatform;
+    [SerializeField, Min(0f)] private float finishRisingDistance = 3f;
+    [SerializeField, Min(0f)] private float finishRisingDuration = 2f;
     [SerializeField, HideInInspector] private Material roomMaterial;
     [SerializeField] private Material[] roomMaterials;
     [SerializeField] private Color transitionColor = Color.white;
@@ -29,6 +32,7 @@ public class RoomTransitionController : MonoBehaviour
     private readonly List<TransitionObject> objects = new List<TransitionObject>();
     private readonly List<TransitionMaterial> transitionMaterials = new List<TransitionMaterial>();
     private Vector3 startPlatformPosition;
+    private Vector3 finishPlatformPosition;
 
     private Transform FlatRoomCenter => roomCubes != null
         ? roomCubes.FlatRoomCenter
@@ -111,6 +115,16 @@ public class RoomTransitionController : MonoBehaviour
             0f,
             300f
         );
+        finishRisingDistance = Mathf.Clamp(
+            SaveDataValidator.Finite(finishRisingDistance, 3f),
+            0f,
+            10000f
+        );
+        finishRisingDuration = Mathf.Clamp(
+            SaveDataValidator.Finite(finishRisingDuration, 2f),
+            0f,
+            300f
+        );
 
         GameAudioClips audioClips = GameAudioClips.Instance;
 
@@ -137,6 +151,9 @@ public class RoomTransitionController : MonoBehaviour
 
         if (startPlatform != null)
             startPlatformPosition = startPlatform.position;
+
+        if (finishPlatform != null)
+            finishPlatformPosition = finishPlatform.position;
 
         CaptureMaterialColors();
         CaptureObjects();
@@ -182,9 +199,16 @@ public class RoomTransitionController : MonoBehaviour
 
         PrepareObjects(true);
         SetObjectProgress(1f);
+        SetFinishPlatformHidden();
         yield return AnimateRoom(1f, 0f);
         yield return AnimateBreathing(0f, 1f);
+        Coroutine finishAnimation = finishPlatform != null
+            ? StartCoroutine(RaiseFinishPlatform())
+            : null;
         yield return AnimateObjects(1f, 0f);
+
+        if (finishAnimation != null)
+            yield return finishAnimation;
 
         if (colorAnimation != null)
             yield return colorAnimation;
@@ -344,8 +368,12 @@ public class RoomTransitionController : MonoBehaviour
 
         foreach (Transform child in levelObjectsRoot)
         {
-            if (startPlatform != null &&
-                (child == startPlatform || startPlatform.IsChildOf(child)))
+            bool containsStart = startPlatform != null &&
+                                 (child == startPlatform || startPlatform.IsChildOf(child));
+            bool containsFinish = finishPlatform != null &&
+                                  (child == finishPlatform || finishPlatform.IsChildOf(child));
+
+            if (containsStart || containsFinish)
             {
                 continue;
             }
@@ -383,6 +411,40 @@ public class RoomTransitionController : MonoBehaviour
 
         if (startPlatform != null)
             startPlatform.position = to;
+    }
+
+    private void SetFinishPlatformHidden()
+    {
+        if (finishPlatform == null)
+            return;
+
+        finishPlatform.position = finishPlatformPosition -
+                                  FlatRoomCenter.up * finishRisingDistance;
+    }
+
+    private IEnumerator RaiseFinishPlatform()
+    {
+        if (finishPlatform == null)
+            yield break;
+
+        Vector3 from = finishPlatform.position;
+        float duration = Mathf.Max(0.01f, finishRisingDuration);
+        float elapsed = 0f;
+
+        while (elapsed < duration && finishPlatform != null)
+        {
+            elapsed += Time.deltaTime;
+            float progress = Smooth(Mathf.Clamp01(elapsed / duration));
+            finishPlatform.position = Vector3.Lerp(
+                from,
+                finishPlatformPosition,
+                progress
+            );
+            yield return null;
+        }
+
+        if (finishPlatform != null)
+            finishPlatform.position = finishPlatformPosition;
     }
 
     private void PrepareObjects(bool useFinalPose)
